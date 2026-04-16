@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <bits/stdc++.h>
 #include <string>
+#include <iomanip>
 #define size 50
 #define V 11
 #define V1 6
@@ -137,8 +138,7 @@ int height(takeAway* root) {
     else {
       int leftH = height(root -> left);
       int rightH = height(root -> right);
-
-    return (1+max(leftH , rightH));
+    return (1 + std::max(leftH, rightH));
 	}
 }
 
@@ -149,12 +149,6 @@ int balanceFactor(takeAway *root)
         return 0;
 
     return height(root->left) - height(root->right);
-}
-
-// Maximum of two integers as a helper function for height
-int max(int a, int b)
-{
-    return (a > b) ? a : b;
 }
 
 // Searching in takeAway tree
@@ -679,7 +673,7 @@ int FurthurArea(int option){
 			{
 				prims(IsbGraph,distanceP);
 				opt=isb();
-				addressF=Islamabad[opt];
+				addressF=Islamabad[opt-1];
 			}
 			break;
 			
@@ -687,7 +681,7 @@ int FurthurArea(int option){
 			{
 				prims(LhrGraph,distanceP);
 				opt=Lhr();
-				addressF=Lahore[opt];
+				addressF=Lahore[opt-1];
 			}
 			break;
 			
@@ -695,7 +689,7 @@ int FurthurArea(int option){
 			{
 				prims(KarGraph,distanceP);
 				opt=Kar();
-				addressF=Karachi[opt];
+				addressF=Karachi[opt-1];
 			}
 			break;
 			
@@ -703,7 +697,7 @@ int FurthurArea(int option){
 			{
 				prims(AtdGraph,distanceP);
 				opt=Atd();
-				addressF=Abbotabad[opt];
+				addressF=Abbotabad[opt-1];
 			}
 			break;
 		}
@@ -719,6 +713,10 @@ int main()
 	shop =new Shop;
 	shop->name="WareHouse";
 	shop->address="Comsats University Islamabad, Chak Shahzad";
+    shop->nextdeliveryUser = NULL;
+
+    cout << fixed;
+    cout << setprecision(0);
 
 	shop->product=new string[11]{"","Sony FX30          ", "Sony FR7           ", "Canon EOS 90D      ",
 								 "Nikon D6           ", "Panasonic Lumix G10","Canon EOS 250D     ",
@@ -798,7 +796,7 @@ int main()
             cin >> productNumber;
             cout << "Enter the quantity of the product: ";
             cin >> quantity;
-            cout << "Enter orderID of one or two letters: ";
+            cout << "Enter orderID  ";
             cin >> orderId;
 
 

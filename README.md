@@ -95,3 +95,11 @@ Prims is used between areas in a city. The reason for using this is that we want
 5.Karachi
 
 ![](/images/88.png)
+
+# Rules to run 
+cd DSA-project-Online-Ecommerce-Store
+g++ project.cpp -o main.exe
+dir
+.\main.exe
+
+g++ main.cpp -o main.exe
